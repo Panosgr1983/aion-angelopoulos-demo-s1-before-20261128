@@ -1,0 +1,43 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-surface font-body text-ink antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  ::selection {
+    @apply bg-accent text-paper;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+}
+
+@layer components {
+  .wrap {
+    @apply mx-auto w-full max-w-[1180px] px-5 sm:px-8;
+  }
+  .eyebrow {
+    @apply font-body text-[10px] font-medium uppercase tracking-[0.38em] text-accent;
+  }
+  .num {
+    @apply block font-body text-[11px] font-medium tracking-[0.16em] text-accent;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2.5 px-7 py-4 text-[12px] font-medium uppercase tracking-[0.16em] transition duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2;
+  }
+  .btn-dark {
+    @apply btn bg-deep text-paper hover:bg-deepSoft;
+  }
+  .btn-ghost {
+    @apply btn border border-paper/40 text-paper hover:bg-paper hover:text-deep;
+  }
+}
